@@ -1,0 +1,27 @@
+<%- include("partials/header.ejs") %>
+  <%- include("partials/sideMenu.ejs") %>  
+<%- include("partials/navigation.ejs") %>
+
+
+<main>
+  <div class="login">
+    <h2 id = "title">Create Account</h2>
+
+    <form method = "POST" action = "/createAccount">
+      Username: 
+      <input id = "createUsername" type="text" name="createUsername" required>
+      <br><br>
+      Password:
+      <input id = "createPassword" type="password" name = "createPassword" required>
+      <br><br>
+      Re-type Password:
+      <input id = "reTypePassword" type="password" name = "reTypePassword" required>
+      <br><br>
+    
+      <button id="createAccount-button">Create Account</button>
+    </form>
+    </div>
+
+    </main>
+
+<%- include("partials/footer.ejs") %>

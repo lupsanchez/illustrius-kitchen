@@ -1,0 +1,52 @@
+<%- include("partials/header.ejs") %>
+  <%- include("partials/sideMenu.ejs") %>    
+  <%- include("partials/navigation.ejs") %>    
+
+  <main>
+    <div class="recipe-card-page">
+      <h1><%=recipe[0].recipe_name%></h1>
+      <img class="recipe-page-img" src="<%=recipe[0].recipeUrl%>"><br>
+      <p>Cook time: <%=recipe[0].recipe_cook_time%> minutes</p>
+      <p>Category: <%=recipe[0].recipe_category%></p>
+      <p>Description: <%=recipe[0].recipe_description%></p>
+
+      <div class="ingredients-list-container">
+        <h2>Ingredients</h2>
+        <ul>
+          <% for (i=0; i < ingredients.length; i++ ) {%>
+          <li><%=ingredients[i].quantity%> 
+              <% if (ingredients[i].unit !== "unit") { %>
+                <% if (ingredients[i].quantity > 1) { %>
+                  <%= ingredients[i].unit %>s
+                <% } else { %>
+                  <%= ingredients[i].unit %>
+                <% } %>
+              <% } %>
+            - <%=ingredients[i].ingredient_name%></li>
+        <% } %>    
+        </ul>
+      </div>
+
+      <div class="directions-list-container">
+        <h2>Directions</h2>
+        <ol>
+            <% for (i=0; i < directions.length; i++ ) {%>
+              <li><%=directions[i].instruction%></li>
+            <% } %>
+          </li>
+        </ol>
+      </div>      
+    </div>
+
+
+              <% if (authenticated) { %>
+                  <form action="/bookmarkRecipe" method="POST">
+                      <input type="hidden" name="recipeId" value="<%= recipe[0].recipeID %>">
+                      <button type="submit">Bookmark</button>
+                  </form>
+                  <% } %>
+              </div>
+    
+  </main>
+
+<%- include("partials/footer.ejs") %>

@@ -1,0 +1,29 @@
+<%- include("partials/header.ejs") %>
+  <%- include("partials/sideMenu.ejs") %>  
+<%- include("partials/navigation.ejs") %>
+
+<main>
+  <div class="login">
+    <h2 id = "title">Login</h2>
+<!-- action needs to be set here to take into the home page -->
+    <form action = "/home" method="POST">
+      Username: 
+      <input id = "username" type="text" name="username">
+      <br><br>
+      Password:
+      <input id = "password" type="password" name = "password">
+      <br><br>
+      <% if (typeof loginError != "undefined" && loginError) { %>
+        <h3 class = "error"> Wrong credentials!</h3>
+       <% } %>
+      <button>Login</button><br><br>
+    </form>
+      <i>Don't have an account? Try creating one!</i><br><br>
+    <form action = "/createAccount">
+      <button>Create Account</button>
+    </form>
+    </div>
+
+    </main>
+  
+<%- include("partials/footer.ejs") %>

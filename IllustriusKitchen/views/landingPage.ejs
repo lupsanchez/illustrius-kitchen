@@ -1,0 +1,31 @@
+<%- include("partials/header.ejs") %>
+  <%- include("partials/sideMenu.ejs") %>    
+  <%- include("partials/navigation.ejs") %> 
+    
+
+  <main>
+   
+    <% if (username) { %> 
+      <h1>Welcome, <%=username%>!</h1>
+      <% } else { %>
+        <h1>Welcome, Guest!</h1>
+        <%}%>
+          
+    <section class="recipe-list">
+      <% for (let i = 0; i < recipes.length; i++) { %>
+        <form action="/recipePage" method="GET">
+            <button type="submit" class="recipe-card">
+              <img class="recipe_list_img" src="<%=recipes[i].recipeUrl%>">
+              <div class="recipe_list_desc">
+                <h3><%= recipes[i].recipe_name %></h3>
+                <p>Cook Time: <%= recipes[i].recipe_cook_time %> min</p>
+              </div>
+            </button>
+          <input type="hidden" name="recipeID" value="<%= recipes[i].recipeID %>">
+        </form>
+      <br>
+      <% } %>
+    </section>
+  </main>
+
+<%- include("partials/footer.ejs") %>

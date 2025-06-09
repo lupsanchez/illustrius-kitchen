@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Index</title>
+  <link rel = "stylesheet" href="/css/style.css">
+</head>
+
+  <body>
+  
+    <header>
+      <div class="container">
+        <div class="header-top">
+          <div class="header-left">
+            
+          </div>
+        </div>
+          
+        <div class="header-right">
+          <% if(!authenticated) { %>
+          <input type="text" id="search-bar" placeholder="Search recipes...">
+          <button id="login-page-button">Login</button>
+          <button id="createAccount-page-button">Create Account</button>
+           <% } else { %>
+          <form action = '/logout'>
+          <button id="logout-page-button">Logout</button>
+            </form>
+             <% } %>
+        </div>
+      </div>
+          <div class="header-bottom">
+            <h1 class="site-title">Illustris Kitchen</h1>
+          </div>
+      </div>
+    </header>

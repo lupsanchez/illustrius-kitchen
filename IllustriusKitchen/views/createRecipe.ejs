@@ -1,0 +1,50 @@
+<%- include("partials/header.ejs") %>
+  <%- include("partials/sideMenu.ejs") %>  
+<%- include("partials/navigation.ejs") %>
+
+<main>
+  <div class="recipeCreation">
+    <h2 id = "title">Create Recipe</h2>
+
+    <form method = "POST" action = "/createRecipeNext">
+      Recipe:  
+      <input id = "recipeName" type="text" name="recipeName" required>
+      <br><br>
+      Recipe Description: 
+      <input id = "recipeDescription" type="text" name = "recipeDescription" required>
+      <br><br>
+      Cooktime(mins): 
+      <select name="cooktime">
+        <option>15</option>
+        <option>30</option>
+        <option>45</option>
+        <option>60</option>
+        <option>75</option>
+        <option>90</option>
+        <option>105</option>
+        <option>120</option>
+        <option>135</option>
+        <option>150</option>
+        <option>165</option>
+        <option>180</option>
+      </select>
+      <br><br>
+      Category of food: <input id ="category" type = "text" name="category" required>
+      <br><br>
+      
+      <span id="recipeImageText">Recipe Image Url:</span> <input type = "text" name="recipeImage" id="recipeImage"><br>
+      Generate Image Randomly? <input type ="checkbox" name="randomPictureCheck" id="randomPictureCheck">
+      <br><br>
+      Recipe Classification: <select name = "classification" id="classification">
+        <%for(let i = 0; i < classification.length; i++) { %>
+        <option value = "<%= classification[i].classificationId %>"><%=classification[i].classification%></option>
+         <% } %>
+      </select>
+    <br><br>
+      <button id="createRecipe-button">Next Step</button>
+    </form>
+    </div>
+
+    </main>
+
+<%- include("partials/footer.ejs") %>

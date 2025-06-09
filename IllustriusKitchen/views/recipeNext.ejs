@@ -1,0 +1,30 @@
+<%- include("partials/header.ejs") %>
+  <%- include("partials/sideMenu.ejs") %>  
+<%- include("partials/navigation.ejs") %>
+
+<main>
+  <div class="recipeCreation">
+    <h2 id = "title">Add steps and ingredients as you need them!</h2>
+    <form action = "/addIngredient" method="POST">
+     Ingredient: <input type = "text" name = "ingredient">
+                  <input type ="hidden" name= "recipeId" value ="<%=recipeId%>">
+    Amount: <input type= "text" name = "amount"> 
+    Unit: <select name="unit">
+      <% for(let i =0; i < units.length; i++) { %>
+        <option value="<%= units[i].unit_id %>"><%= units[i].unit_name %></option>
+        <%}%>
+    </select>
+          <button>Add ingredient</button>
+          </form>
+          <br>
+          <form action = "/addDirection" method ="POST">
+          Step: <input type = "text" name ="step">
+            <input type ="hidden" name= "recipeId2" value ="<%=recipeId%>">
+          Step Number:<input type="number" name="stepNumber">
+            <button>Add step</button>
+            
+          </form>
+    
+    </main>
+
+<%- include("partials/footer.ejs") %>

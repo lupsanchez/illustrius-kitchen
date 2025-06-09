@@ -1,0 +1,15 @@
+ <% if(authenticated) { %>
+<button class="open-menu-button">☰ Open Menu</button>
+
+<div id="side-menu" class="side-menu">
+  <!-- <button class="close-menu-button" visibility="hidden">&times;</button> -->
+  <button class="close-menu-button">&times;</button>
+    <ul>
+      <li>My Account</li>
+      <li><a href="/createRecipe">Create Recipe</a></li>
+      <li><a href="/myRecipes">My Recipes</a></li>
+      <li><a href="/savedRecipes">Saved Recipes</a></li>
+      <li><a href = "/logout" >Log out</a></li>
+    </ul>
+  <% } %>
+</div>

@@ -1,0 +1,83 @@
+  <%- include("partials/header.ejs") %>
+    <%- include("partials/sideMenu.ejs") %>    
+    <%- include("partials/navigation.ejs") %>    
+
+    <main>
+      <!-- <form method="POST"> -->
+      <div class="edit-recipe-card">
+        <h1><%=recipe[0].recipe_name%></h1>
+        <% if (typeof message != "undefined") { %>
+          <h3 class = "error"> <%=message%></h3>
+         <% } %>
+        <img class="recipe-page-img" src="<%=recipe[0].recipeUrl%>"><br>
+        <form method = "POST" action = "/updateRecipe">
+        <p>Cook time: 
+          <select name="cook_time">
+            <option value="15" <%= recipe[0].recipe_cook_time == 15 ? 'selected' : '' %>>15</option>
+            <option value="30" <%= recipe[0].recipe_cook_time == 30 ? 'selected' : '' %>>30</option>
+            <option value="45" <%= recipe[0].recipe_cook_time == 45 ? 'selected' : '' %>>45</option>
+            <option value="60" <%= recipe[0].recipe_cook_time == 60 ? 'selected' : '' %>>60</option>
+            <option value="75" <%= recipe[0].recipe_cook_time == 75 ? 'selected' : '' %>>75</option>
+            <option value="90" <%= recipe[0].recipe_cook_time == 90 ? 'selected' : '' %>>90</option>
+            <option value="105" <%= recipe[0].recipe_cook_time == 105 ? 'selected' : '' %>>105</option>
+            <option value="120" <%= recipe[0].recipe_cook_time == 120 ? 'selected' : '' %>>120</option>
+            <option value="135" <%= recipe[0].recipe_cook_time == 135 ? 'selected' : '' %>>135</option>
+            <option value="150" <%= recipe[0].recipe_cook_time == 150 ? 'selected' : '' %>>150</option>
+            <option value="165" <%= recipe[0].recipe_cook_time == 165 ? 'selected' : '' %>>165</option>
+            <option value="180" <%= recipe[0].recipe_cook_time == 180 ? 'selected' : '' %>>180</option>
+          </select>
+          minutes
+        </p> 
+        
+        <p>Category: <input type = "text" name ="category" value ="<%=recipe[0].recipe_category%>"</p>  
+        <p>Description: <input type = "text" name="description" value="<%=recipe[0].recipe_description%>"</p> 
+        <br>
+        <input type="hidden" name = recipeId value = "<%=recipe[0].recipeID%>">
+        <button>Update</button>
+          </form>
+        <div class="ingredients-list-container">
+          <h2>Ingredients</h2>
+            <ul>
+              <% for (let i = 0; i < ingredients.length; i++ ) { %>
+                <li>
+                  <form method="POST" action="/updateRecipeIngredient">
+                    <input type="text" value="<%= ingredients[i].quantity %>" name="ingredientQuantity">
+                    <% if (ingredients[i].unit_name !== "unit") { %>
+                      <select name="ingredientUnit">
+                        <% for (let j = 0; j < units.length; j++) { %>
+                          <option value="<%= units[j].unit_id %>" <%= units[j].unit_id === ingredients[i].unit_id ? 'selected' : '' %>><%= units[j].unit_name %></option>
+                        <% } %>
+                      </select>
+                      <!-- <%= ingredients[i].quantity > 1 ? ingredients[i].unit_name + 's' : ingredients[i].unit_name %> -->
+                    <% } %>
+                    - 
+                    <input type="text" name="ingredientName" value="<%= ingredients[i].ingredient_name %>">
+                    <button type="submit">Update</button>
+                    <input type="hidden" name="recipeId" value="<%= recipe[0].recipeID %>">
+                    <input type="hidden" name="ingredientID" value="<%= ingredients[i].id %>">
+                  </form>
+                </li>
+              <% } %>    
+            </ul>
+        </div>
+
+        <div class="directions-list-container">
+          <h2>Directions</h2>
+          <ol>
+              <% for (i=0; i < directions.length; i++ ) {%>
+                <li>
+                  <form method="POST" action = "updateRecipeDirection">
+                    <input type = "text" name="direction"value="<%=directions[i].instruction%>"><button>Update</button></li>
+                <input type = "hidden" name="directionId" value ="<%=directions[i].direction_id%>">
+                <input type ="hidden" name = "recipeId" value = "<%= recipe[0].recipeID %>">
+              </form>
+              </li>
+              <% } %>
+          </ol>
+        </div>      
+      </div>
+    <!-- </form> -->
+
+    </main>
+
+  <%- include("partials/footer.ejs") %>
