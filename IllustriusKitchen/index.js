@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const app = express();
 const session = require('express-session');
@@ -13,8 +14,12 @@ app.use(express.urlencoded({extended: true}));
 
 const saltRounds = 10;
 
+if (!process.env.SESSION_SECRET) {
+    throw new Error('SESSION_SECRET environment variable is required');
+}
+
 app.use(session( {
-    secret: "secret",
+    secret: process.env.SESSION_SECRET,
     resave: true,
     saveUninitialized: true
 }));
@@ -180,15 +185,9 @@ app.get('/myRecipes', isAuthenticated, async (req, res) => {
 });
 
 app.post('/home', async function(req,res) {
-  //this whole section is for testing purposes of the post route
-  //test login info username: unique_user1 Password: Str0ngP@ssword!
-  //      username: user2024, password: An0th3rP@ss
-  //      username: non_typical3 password: Un1queP@ssw0rd
-  
   let username= req.body.username;
   let password= req.body.password;
   console.log(username);
-  console.log(password);
 
   let hashedPwd = "";
 
@@ -292,7 +291,7 @@ app.post('/createRecipeNext', async function(req,res)
     var result;
     if(randomPictureCheck)
     {
-      let url = `https://api.unsplash.com/photos/random/?client_id=lnfNrfeu09icmzGnjlTSOhG0Bwpg0c-zTKOqsgX6hDw&query=${recipeName}`
+      let url = `https://api.unsplash.com/photos/random/?client_id=${process.env.UNSPLASH_ACCESS_KEY}&query=${recipeName}`
       let response = await fetch(url);
       let data = await response.json();
       console.log("box checked");
